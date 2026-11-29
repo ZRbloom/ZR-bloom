@@ -50,6 +50,15 @@ export default function CondicionesCompraPage() {
                 de la simple comprobación.
             </p>
 
+            <h2>Garantía</h2>
+            <p>
+                Todos los productos, personalizados o no, cuentan con la
+                garantía legal de conformidad de 3 años prevista en el Real
+                Decreto Legislativo 1/2007. Si un producto tiene un defecto
+                de fabricación, escríbenos a 97zairaruiz@gmail.com y lo
+                repararemos, sustituiremos o te devolveremos el dinero.
+            </p>
+
             <p>
                 Para más información sobre plazos y proceso de envío,
                 consulta nuestra{" "}

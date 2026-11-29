@@ -39,5 +39,5 @@ export default async function ProductPage({
     notFound();
   }
 
-  return <ProductDetail product={product} />;
+  return <ProductDetail key={product.id} product={product} />;
 }

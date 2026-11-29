@@ -27,6 +27,17 @@ export default function CookiesPage() {
                     rastreo, no sale de tu dispositivo.
                 </li>
                 <li>
+                    <strong>Favoritos:</strong> los productos que marcas como
+                    favoritos también se guardan solo en tu navegador
+                    (localStorage).
+                </li>
+                <li>
+                    <strong>Acceso de administración:</strong> si inicias
+                    sesión en el panel interno de la tienda, se usan cookies
+                    técnicas de Supabase para mantener la sesión. Los clientes
+                    no necesitan iniciar sesión para comprar.
+                </li>
+                <li>
                     <strong>Stripe:</strong> durante el proceso de pago,
                     Stripe puede utilizar cookies propias necesarias para
                     procesar el pago de forma segura y prevenir fraude.

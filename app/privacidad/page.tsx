@@ -36,6 +36,15 @@ export default function PrivacidadPage() {
                 <li>Atender consultas o incidencias relacionadas con tu pedido.</li>
             </ul>
 
+            <h2>¿Cuál es la base legal?</h2>
+            <p>
+                Tratamos tus datos porque son necesarios para ejecutar el
+                contrato de compra que realizas con nosotros (artículo
+                6.1.b del RGPD) y para cumplir nuestras obligaciones legales
+                fiscales y contables (artículo 6.1.c del RGPD). No usamos tus
+                datos para enviarte publicidad.
+            </p>
+
             <h2>¿Con quién compartimos tus datos?</h2>
             <p>
                 Tus datos de pago se procesan directamente por{" "}
@@ -48,8 +57,24 @@ export default function PrivacidadPage() {
                 , que actúa como encargado del tratamiento y cumple con los
                 estándares de seguridad exigidos (PCI-DSS). Nosotros no
                 almacenamos los datos de tu tarjeta en ningún momento.
-                También usamos Supabase para almacenar de forma segura la
-                información de pedidos y clientes.
+                Además, para gestionar los pedidos usamos estos proveedores,
+                que actúan como encargados del tratamiento:
+            </p>
+            <ul>
+                <li>Supabase: almacenamiento de la información de pedidos y clientes.</li>
+                <li>Google (Gmail): envío de los emails de confirmación del pedido.</li>
+                <li>
+                    Telegram: aviso interno de nuevos pedidos, que incluye los
+                    datos de envío necesarios para preparar el paquete.
+                </li>
+            </ul>
+            <p>
+                Algunos de estos proveedores pueden tratar datos fuera del
+                Espacio Económico Europeo. En esos casos, las transferencias
+                se amparan en las cláusulas contractuales tipo aprobadas por
+                la Comisión Europea u otras garantías adecuadas. Nunca
+                vendemos ni cedemos tus datos a terceros con fines
+                comerciales.
             </p>
 
             <h2>¿Cuánto tiempo conservamos tus datos?</h2>
@@ -65,6 +90,17 @@ export default function PrivacidadPage() {
                 Puedes ejercer tus derechos de acceso, rectificación,
                 supresión, oposición, limitación y portabilidad escribiendo a
                 97zairaruiz@gmail.com.
+            </p>
+            <p>
+                Si consideras que no hemos tratado tus datos correctamente,
+                puedes presentar una reclamación ante la{" "}
+                <a
+                    href="https://www.aepd.es"
+                    className="text-violet-500 underline"
+                >
+                    Agencia Española de Protección de Datos
+                </a>
+                .
             </p>
         </LegalPage>
     );

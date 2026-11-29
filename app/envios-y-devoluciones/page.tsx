@@ -33,9 +33,24 @@ export default function EnviosYDevolucionesPage() {
             </p>
             <p>
                 Si tu pedido llega dañado o con un defecto de fabricación,
-                escríbenos a 97zairaruiz@gmail.com con fotos del producto en
-                un plazo máximo de 48 horas desde la recepción, y te
+                escríbenos a 97zairaruiz@gmail.com con fotos del producto. Te
+                pedimos que lo hagas lo antes posible (idealmente en las
+                primeras 48 horas) para poder ayudarte rápido, y te
                 ofreceremos una reposición o el reembolso correspondiente.
+                Esto no limita la garantía legal de 3 años que tienes como
+                consumidor.
+            </p>
+
+            <h2>Productos sin personalizar</h2>
+            <p>
+                Si tu producto no está personalizado, puedes devolverlo en un
+                plazo de 14 días naturales desde que lo recibes. Escríbenos a
+                97zairaruiz@gmail.com indicando tu número de pedido y te
+                explicaremos cómo enviarlo. Los gastos de envío de la
+                devolución corren a cargo del cliente. Te reembolsaremos el
+                importe en un máximo de 14 días desde que nos comuniques la
+                devolución, por el mismo medio de pago que usaste, aunque
+                podemos esperar a recibir el producto antes de hacerlo.
             </p>
 
             <h2>Contacto</h2>

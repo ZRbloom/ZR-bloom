@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart";
@@ -52,10 +52,6 @@ export default function ProductDetail({ product }: { product: Product }) {
         () => [product.image, ...(product.gallery ?? [])],
         [product]
     );
-
-    useEffect(() => {
-        setActiveImage(0);
-    }, [product.id]);
 
     const unitPrice = useMemo(
         () => computeUnitPrice(product, selections),
