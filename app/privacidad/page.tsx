@@ -15,8 +15,8 @@ export default function PrivacidadPage() {
 
             <h2>Responsable del tratamiento</h2>
             <ul>
-                <li>Responsable: [Nombre completo o razón social]</li>
-                <li>NIF/CIF: [NIF/CIF]</li>
+                <li>Responsable: Zaira Ruiz Ruiz</li>
+                <li>NIF: 49574157A</li>
                 <li>Dirección: [Dirección fiscal completa]</li>
                 <li>Email: 97zairaruiz@gmail.com</li>
             </ul>

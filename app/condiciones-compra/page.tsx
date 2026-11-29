@@ -8,8 +8,7 @@ export default function CondicionesCompraPage() {
         <LegalPage title="Condiciones de compra">
             <p>
                 Estas condiciones regulan la compra de productos a través de
-                ZR Bloom, propiedad de [Nombre completo o razón social],
-                NIF/CIF [NIF/CIF].
+                ZR Bloom, propiedad de Zaira Ruiz Ruiz, NIF 49574157A.
             </p>
 
             <h2>Productos y precios</h2>

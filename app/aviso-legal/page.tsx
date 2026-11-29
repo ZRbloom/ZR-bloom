@@ -14,8 +14,8 @@ export default function AvisoLegalPage() {
             </p>
 
             <ul>
-                <li>Titular: [Nombre completo o razón social]</li>
-                <li>NIF/CIF: [NIF/CIF]</li>
+                <li>Titular: Zaira Ruiz Ruiz</li>
+                <li>NIF: 49574157A</li>
                 <li>Dirección: [Dirección fiscal completa]</li>
                 <li>Email de contacto: 97zairaruiz@gmail.com</li>
             </ul>
@@ -38,8 +38,7 @@ export default function AvisoLegalPage() {
             <h2>Propiedad intelectual</h2>
             <p>
                 Todos los contenidos del sitio web (textos, fotografías,
-                diseños, logotipos) son propiedad de [Nombre completo o razón
-                social] o cuentan con la correspondiente autorización para su
+                diseños, logotipos) son propiedad de Zaira Ruiz Ruiz o cuentan con la correspondiente autorización para su
                 uso, y están protegidos por la normativa de propiedad
                 intelectual e industrial.
             </p>
