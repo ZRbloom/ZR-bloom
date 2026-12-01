@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "zr-bloom",
-  "main": ".open-next/worker.js",
+  "main": "custom-worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -23,6 +23,10 @@
   "keep_vars": true,
   "vars": {
     "ADMIN_EMAILS": "97zairaruiz@gmail.com",
-    "GMAIL_USER": "97zairaruiz@gmail.com"
+    "GMAIL_USER": "97zairaruiz@gmail.com",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://bicifyiawndhtstvswiw.supabase.co"
+  },
+  "triggers": {
+    "crons": ["0 9 * * *"]
   }
 }
