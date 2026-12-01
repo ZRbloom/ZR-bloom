@@ -19,5 +19,10 @@
   },
   "observability": {
     "enabled": true
+  },
+  "keep_vars": true,
+  "vars": {
+    "ADMIN_EMAILS": "97zairaruiz@gmail.com",
+    "GMAIL_USER": "97zairaruiz@gmail.com"
   }
 }
