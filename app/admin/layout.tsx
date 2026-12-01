@@ -1,11 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/admin/LogoutButton";
-
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean);
+import { isAdminEmail } from "@/lib/admin";
 
 export default async function AdminLayout({
     children,
@@ -17,8 +13,7 @@ export default async function AdminLayout({
         data: { user },
     } = await supabase.auth.getUser();
 
-    const isAuthorized =
-        !!user && ADMIN_EMAILS.includes((user.email ?? "").toLowerCase());
+    const isAuthorized = !!user && isAdminEmail(user.email);
 
     if (!isAuthorized) {
         redirect("/login");

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { stripe } from "@/lib/stripe";
-import { supabaseAdmin } from "@/lib/supabase";
+import { getStripe } from "@/lib/stripe";
+import { getSupabaseAdmin } from "@/lib/supabase";
 import {
     sendOrderConfirmationEmail,
     sendNewOrderNotificationEmail,
@@ -16,10 +16,12 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: "Falta la firma." }, { status: 400 });
     }
 
+    const stripe = getStripe();
     let event: Stripe.Event;
 
     try {
-        event = stripe.webhooks.constructEvent(
+        // La versión síncrona no funciona en Cloudflare Workers.
+        event = await stripe.webhooks.constructEventAsync(
             body,
             signature,
             process.env.STRIPE_WEBHOOK_SECRET!
@@ -39,6 +41,7 @@ export async function POST(request: NextRequest) {
     });
 
     const email = session.customer_details?.email;
+    const supabaseAdmin = getSupabaseAdmin();
 
     if (!email) {
         return NextResponse.json({ error: "Sesión sin email." }, { status: 400 });

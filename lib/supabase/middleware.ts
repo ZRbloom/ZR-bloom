@@ -1,10 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean);
+import { isAdminEmail } from "@/lib/admin";
 
 export async function updateSession(request: NextRequest) {
     let supabaseResponse = NextResponse.next({ request });
@@ -36,8 +32,7 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser();
 
-    const isAuthorized =
-        !!user && ADMIN_EMAILS.includes((user.email ?? "").toLowerCase());
+    const isAuthorized = !!user && isAdminEmail(user.email);
 
     if (!isAuthorized) {
         const url = request.nextUrl.clone();

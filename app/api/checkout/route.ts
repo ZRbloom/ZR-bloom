@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import {
     computeUnitPrice,
     getSelectionsLabel,
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
     const shippingCost = getShippingCost(subtotal);
 
     try {
-        const session = await stripe.checkout.sessions.create({
+        const session = await getStripe().checkout.sessions.create({
             mode: "payment",
             payment_method_types: ["card", "bizum"],
             allow_promotion_codes: true,

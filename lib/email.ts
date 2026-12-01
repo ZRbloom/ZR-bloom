@@ -1,3 +1,4 @@
+import tls from "node:tls";
 import nodemailer from "nodemailer";
 
 type OrderItemEmail = {
@@ -26,12 +27,31 @@ type OrderConfirmationInput = {
     shippingAddress: ShippingAddress;
 };
 
+const SMTP_HOST = "smtp.gmail.com";
+const SMTP_PORT = 465;
+
 function getTransporter() {
     return nodemailer.createTransport({
-        service: "gmail",
+        host: SMTP_HOST,
+        port: SMTP_PORT,
+        secure: true,
         auth: {
             user: process.env.GMAIL_USER,
             pass: process.env.GMAIL_APP_PASSWORD,
+        },
+        // En Cloudflare Workers, nodemailer falla si conecta a la IP que
+        // resuelve él mismo; abriendo nosotros la conexión por nombre funciona
+        // igual en Workers que en Node.
+        getSocket(_options, callback) {
+            const socket = tls.connect({
+                host: SMTP_HOST,
+                port: SMTP_PORT,
+                servername: SMTP_HOST,
+            });
+            socket.once("secureConnect", () =>
+                callback(null, { connection: socket, secured: true })
+            );
+            socket.once("error", (err) => callback(err));
         },
     });
 }

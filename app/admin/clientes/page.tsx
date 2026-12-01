@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { supabaseAdmin } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 type CustomerRow = {
     id: string;
@@ -14,6 +14,7 @@ type OrderRow = {
 };
 
 export default async function AdminClientesPage() {
+    const supabaseAdmin = getSupabaseAdmin();
     const [{ data: customers }, { data: orders }] = await Promise.all([
         supabaseAdmin
             .from("customers")
