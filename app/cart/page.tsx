@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 import FreeShippingProgress from "@/components/FreeShippingProgress";
@@ -40,9 +41,11 @@ export default function CartPage() {
                                 className="bg-white rounded-3xl shadow-lg p-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4"
                             >
                                 <div className="flex items-center gap-6">
-                                    <img
+                                    <Image
                                         src={item.image}
                                         alt={item.name}
+                                        width={112}
+                                        height={112}
                                         className="w-20 h-20 sm:w-28 sm:h-28 object-cover rounded-2xl flex-shrink-0"
                                     />
 

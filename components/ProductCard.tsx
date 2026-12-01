@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 import { useFavorites } from "@/lib/favorites";
@@ -39,11 +40,15 @@ export default function ProductCard({ product }: { product: Product }) {
           {isFavorite ? "❤️" : "🤍"}
         </button>
 
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-72 object-cover"
-        />
+        <div className="relative w-full h-72">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
 
         <div className="p-5">
           <h3 className="text-xl font-bold text-zinc-800">

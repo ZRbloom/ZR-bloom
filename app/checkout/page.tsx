@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useCart } from "@/lib/cart";
 import FreeShippingProgress from "@/components/FreeShippingProgress";
 import { getShippingCost } from "@/lib/shipping";
@@ -96,9 +97,11 @@ export default function CheckoutPage() {
 
                                 <div className="flex items-center gap-4">
 
-                                    <img
+                                    <Image
                                         src={item.image}
                                         alt={item.name}
+                                        width={64}
+                                        height={64}
                                         className="w-16 h-16 rounded-xl object-cover"
                                     />
 
