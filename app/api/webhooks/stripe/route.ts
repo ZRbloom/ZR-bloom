@@ -158,7 +158,12 @@ export async function POST(request: NextRequest) {
             unit_price: (item.price?.unit_amount ?? 0) / 100,
             quantity: item.quantity ?? 1,
             selections,
-            selections_label: item.description,
+            // La descripción de la línea de Stripe es siempre el nombre del
+            // producto; la personalización va en la descripción del producto.
+            selections_label:
+                product && !("deleted" in product)
+                    ? (product.description ?? null)
+                    : null,
         };
     });
 
